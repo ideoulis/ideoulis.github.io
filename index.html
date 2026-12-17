@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ιδεούλης — ένα παραμύθι που γίνεται παιχνίδι</title>
+<meta name="description" content="Ο Ιδεούλης έρχεται στο δωμάτιό σου: δες τον σε επαυξημένη πραγματικότητα από το κινητό σου.">
+<meta name="theme-color" content="#1f3b24">
+<link rel="icon" href="poster.webp">
+<script type="module" src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4/dist/model-viewer.min.js"></script>
+<style>
+  :root{
+    --forest:#1f3b24; --moss:#4f7d3a; --leaf:#8cc152; --glow:#ffd873; --paper:#f6f1e4; --ink:#2b2a24;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%}
+  body{
+    font-family:"Nunito","Segoe UI",system-ui,-apple-system,sans-serif;
+    color:var(--ink);
+    background:radial-gradient(120% 80% at 50% 35%, #fffaf0 0%, var(--paper) 55%, #e4ead6 100%);
+    display:flex;flex-direction:column;min-height:100%;
+  }
+  header{padding:22px 20px 6px;text-align:center}
+  h1{font-family:"Baloo 2","Comic Sans MS","Nunito",sans-serif;font-size:clamp(2rem,7vw,3.2rem);color:var(--forest);letter-spacing:.5px;line-height:1}
+  .tag{margin-top:6px;font-size:clamp(1rem,3.8vw,1.2rem);color:var(--moss)}
+  main{flex:1;display:flex;flex-direction:column;align-items:center;padding:0 12px}
+  model-viewer{
+    width:100%;max-width:720px;height:min(68vh,640px);
+    --poster-color:transparent; background:transparent;
+    --progress-bar-color:var(--moss);
+  }
+  .ar-btn{
+    position:absolute;left:50%;bottom:18px;transform:translateX(-50%);
+    display:flex;align-items:center;gap:10px;
+    border:0;border-radius:999px;padding:14px 26px;
+    background:var(--forest);color:#fff;font:inherit;font-size:1.1rem;font-weight:700;
+    box-shadow:0 6px 20px rgba(31,59,36,.35), 0 0 0 4px rgba(255,216,115,.35);
+    cursor:pointer;
+  }
+  .ar-btn svg{width:24px;height:24px}
+  .hint{max-width:560px;text-align:center;font-size:.98rem;line-height:1.5;color:#4a4a40;padding:10px 16px 6px}
+  .noar{display:none;max-width:560px;text-align:center;font-size:.95rem;color:#6a5a2a;background:#fff4d6;border-radius:12px;padding:10px 14px;margin:6px 16px}
+  footer{text-align:center;font-size:.85rem;color:#6f705f;padding:14px 16px 22px}
+  @media (prefers-reduced-motion: reduce){ model-viewer{--auto-rotate:none} }
+</style>
+</head>
+<body>
+<header>
+  <h1>Ιδεούλης</h1>
+  <p class="tag">Ένα παραμύθι… που γίνεται παιχνίδι!</p>
+</header>
+
+<main>
+  <model-viewer id="mv"
+    src="ideoulis.glb"
+    ios-src="ideoulis.usdz"
+    poster="poster.webp"
+    alt="Ο Ιδεούλης, ένα αγοράκι του δάσους με μαλλιά από φύλλα, κρατά μια φωτεινή σφαίρα"
+    ar ar-modes="webxr scene-viewer quick-look" ar-scale="auto" ar-placement="floor"
+    camera-controls touch-action="pan-y"
+    auto-rotate auto-rotate-delay="1500" rotation-per-second="18deg"
+    autoplay
+    shadow-intensity="1" shadow-softness="0.8"
+    exposure="1.05" environment-image="neutral"
+    camera-orbit="20deg 80deg auto" min-camera-orbit="auto 20deg auto" max-camera-orbit="auto 100deg auto"
+    interaction-prompt="auto">
+    <button slot="ar-button" class="ar-btn" aria-label="Δες τον Ιδεούλη στο δωμάτιό σου">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2 3 7v10l9 5 9-5V7z"/><path d="M3 7l9 5 9-5M12 12v10"/></svg>
+      Φέρε τον στο δωμάτιό σου
+    </button>
+  </model-viewer>
+
+  <p class="hint">Γύρισέ τον με το δάχτυλο. Πάτησε το κουμπί, στόχευσε το πάτωμα ή το τραπέζι, και ο Ιδεούλης θα εμφανιστεί δίπλα σου.</p>
+  <p class="noar" id="noar">Το AR δουλεύει από κινητό ή tablet (Android ή iPhone). Σκάναρε το QR του βιβλίου με την κάμερα του κινητού σου.</p>
+</main>
+
+<footer>«Ιδεούλης» · 3D &amp; AR: Αθανάσιος Μπερούτσος</footer>
+
+<script type="module">
+  const mv = document.getElementById('mv');
+  mv.addEventListener('load', () => {
+    if (!mv.canActivateAR) document.getElementById('noar').style.display = 'block';
+  });
+</script>
+</body>
+</html>
